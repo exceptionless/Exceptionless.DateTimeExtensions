@@ -658,8 +658,8 @@ public class DateMathTests : TestWithLoggingBase
 
     [Theory]
     [InlineData("UTC", 0)]
-    [InlineData("US/Eastern", -5)] // EST offset (not considering DST for this test)
-    [InlineData("US/Pacific", -8)] // PST offset (not considering DST for this test)
+    [InlineData("America/New_York", -5)] // EST offset (not considering DST for this test)
+    [InlineData("America/Los_Angeles", -8)] // PST offset (not considering DST for this test)
     public void ParseTimeZone_Now_ReturnsCorrectTimezone(string timeZoneId, int expectedOffsetHours)
     {
         var timeZone = TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
@@ -679,7 +679,7 @@ public class DateMathTests : TestWithLoggingBase
     [Fact]
     public void ParseTimeZone_ExplicitDateWithoutTimezone_UsesSpecifiedTimezone()
     {
-        var easternTimeZone = TimeZoneInfo.FindSystemTimeZoneById("US/Eastern");
+        var easternTimeZone = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
         const string expression = "2023-06-15T14:30:00";
 
         _logger.LogDebug("Testing Parse with TimeZoneInfo for expression: '{Expression}', TimeZone: {TimeZone}",
@@ -704,7 +704,7 @@ public class DateMathTests : TestWithLoggingBase
     [Fact]
     public void ParseTimeZone_ExplicitDateWithTimezone_PreservesOriginalTimezone()
     {
-        var pacificTimeZone = TimeZoneInfo.FindSystemTimeZoneById("US/Pacific");
+        var pacificTimeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Los_Angeles");
         const string expression = "2023-06-15T14:30:00+05:00"; // Explicit +05:00 timezone
 
         _logger.LogDebug("Testing Parse with TimeZoneInfo for expression: '{Expression}', TimeZone: {TimeZone}",
@@ -758,7 +758,7 @@ public class DateMathTests : TestWithLoggingBase
     [InlineData("now/M", true)]
     public void ParseTimeZone_RoundingOperations_ReturnsCorrectResult(string expression, bool isUpperLimit)
     {
-        var centralTimeZone = TimeZoneInfo.FindSystemTimeZoneById("US/Central");
+        var centralTimeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Chicago");
 
         _logger.LogDebug("Testing Parse with TimeZoneInfo for expression: '{Expression}', TimeZone: {TimeZone}, IsUpperLimit: {IsUpperLimit}",
             expression, centralTimeZone.Id, isUpperLimit);
@@ -805,7 +805,7 @@ public class DateMathTests : TestWithLoggingBase
     [Fact]
     public void TryParseTimeZone_ValidExpression_ReturnsTrue()
     {
-        var mountainTimeZone = TimeZoneInfo.FindSystemTimeZoneById("US/Mountain");
+        var mountainTimeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Denver");
         const string expression = "now+2d";
 
         _logger.LogDebug("Testing TryParse with TimeZoneInfo for expression: '{Expression}', TimeZone: {TimeZone}",
