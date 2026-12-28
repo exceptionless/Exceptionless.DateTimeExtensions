@@ -5,3 +5,20 @@ updates:
   schedule:
     interval: weekly
   open-pull-requests-limit: 10
+  groups:
+    testing:
+      patterns:
+        - "xunit*"
+        - "Microsoft.NET.Test.Sdk"
+        - "GitHubActionsTestLogger"
+        - "Foundatio.Xunit*"
+    build-tools:
+      patterns:
+        - "AsyncFixer"
+        - "MinVer"
+    minor-and-patch:
+      patterns:
+        - "*"
+      update-types:
+        - "minor"
+        - "patch"
