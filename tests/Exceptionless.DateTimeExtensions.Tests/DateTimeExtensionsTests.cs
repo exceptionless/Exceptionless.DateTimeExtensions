@@ -23,6 +23,31 @@ public class DateTimeExtensionsTests
         Assert.Equal("1 hour ago", DateTime.Now.Floor(TimeSpan.FromMinutes(1)).SubtractHours(1).ToApproximateAgeString());
     }
 
+    [Theory]
+    [InlineData(-1, 0)]
+    [InlineData(0, 0)]
+    [InlineData(1, 15)]
+    public void Ceiling_AroundQuarterHour_RoundsUpAndPreservesKind(int ticks, int expectedMinutes)
+    {
+        var boundary = new DateTime(2026, 12, 27, 10, 0, 0, DateTimeKind.Utc);
+
+        var result = boundary.AddTicks(ticks).Ceiling(TimeSpan.FromMinutes(15));
+
+        Assert.Equal(boundary.AddMinutes(expectedMinutes), result);
+        Assert.Equal(DateTimeKind.Utc, result.Kind);
+    }
+
+    [Fact]
+    public void Ceiling_AtLocalHourBoundary_PreservesTimeAndOffset()
+    {
+        var date = new DateTimeOffset(2026, 12, 27, 10, 0, 0, TimeSpan.FromHours(5.5));
+
+        var result = date.Ceiling(TimeSpan.FromHours(1));
+
+        Assert.Equal(date, result);
+        Assert.Equal(date.Offset, result.Offset);
+    }
+
     [Fact]
     public void EndOfHour()
     {

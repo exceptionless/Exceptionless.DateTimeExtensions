@@ -305,6 +305,21 @@ public class DateTimeRangeTests
         Assert.Equal(expectedEnd, range.End);
     }
 
+    [Theory]
+    [InlineData("this 2 hours", 2)]
+    [InlineData("[now TO 2 hours from now]", 2)]
+    [InlineData("[3 hours ago TO 2 hours ago]", -2)]
+    public void Parse_RelativeTimeOnHourBoundary_IncludesTheEntireFinalHour(string input, int hours)
+    {
+        var baseTime = new DateTimeOffset(2026, 12, 27, 10, 0, 0, TimeSpan.FromHours(5.5));
+        var expectedEnd = baseTime.AddHours(hours).EndOfHour();
+
+        var range = DateTimeRange.Parse(input, baseTime);
+
+        Assert.Equal(expectedEnd.DateTime, range.End);
+        Assert.Equal(expectedEnd.UtcDateTime, range.UtcEnd);
+    }
+
     [Fact]
     public void Parse_BracketNotationWithDateMath_ParsesCorrectly()
     {

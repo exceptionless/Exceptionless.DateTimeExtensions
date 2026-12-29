@@ -29,8 +29,8 @@ public partial class AmountTimeRelationPartParser : IPartParser
             var totalSpan = TimeSpan.FromTicks(intervalSpan.Ticks * amount);
             return relation switch
             {
-                "ago" => isUpperLimit ? relativeBaseTime.SafeSubtract(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1) : relativeBaseTime.SafeSubtract(totalSpan).Floor(intervalSpan),
-                "from now" => isUpperLimit ? relativeBaseTime.SafeAdd(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1) : relativeBaseTime.SafeAdd(totalSpan).Floor(intervalSpan),
+                "ago" => isUpperLimit ? relativeBaseTime.SafeSubtract(totalSpan).EndOfInterval(intervalSpan) : relativeBaseTime.SafeSubtract(totalSpan).Floor(intervalSpan),
+                "from now" => isUpperLimit ? relativeBaseTime.SafeAdd(totalSpan).EndOfInterval(intervalSpan) : relativeBaseTime.SafeAdd(totalSpan).Floor(intervalSpan),
                 _ => null
             };
         }

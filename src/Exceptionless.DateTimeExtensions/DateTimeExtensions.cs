@@ -304,7 +304,8 @@ public static class DateTimeExtensions
 
     public static DateTime Ceiling(this DateTime date, TimeSpan interval)
     {
-        return date.AddTicks(interval.Ticks - (date.Ticks % interval.Ticks));
+        long remainder = date.Ticks % interval.Ticks;
+        return remainder == 0 ? date : date.AddTicks(interval.Ticks - remainder);
     }
 
     public static DateTime Round(this DateTime date, TimeSpan roundingInterval)
