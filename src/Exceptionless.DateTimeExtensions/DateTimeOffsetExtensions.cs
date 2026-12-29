@@ -319,7 +319,7 @@ public static class DateTimeOffsetExtensions
     internal static DateTimeOffset EndOfInterval(this DateTimeOffset date, TimeSpan interval)
     {
         long ticksToNextInterval = interval.Ticks - (date.Ticks % interval.Ticks);
-        return date.AddTicks(ticksToNextInterval - TimeSpan.TicksPerMillisecond);
+        return date.AddTicks(ticksToNextInterval).SubtractMilliseconds(1);
     }
 
     public static DateTimeOffset Round(this DateTimeOffset date, TimeSpan roundingInterval)

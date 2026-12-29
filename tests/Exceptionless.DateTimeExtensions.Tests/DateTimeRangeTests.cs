@@ -320,6 +320,16 @@ public class DateTimeRangeTests
         Assert.Equal(expectedEnd.UtcDateTime, range.UtcEnd);
     }
 
+    [Theory]
+    [InlineData("next 1 minute")]
+    [InlineData("[now TO 1 minute from now]")]
+    public void Parse_RelativeRangeBeyondLastMinute_ThrowsArgumentOutOfRangeException(string input)
+    {
+        var baseTime = new DateTimeOffset(9999, 12, 31, 23, 59, 0, TimeSpan.FromHours(12));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => DateTimeRange.Parse(input, baseTime));
+    }
+
     [Fact]
     public void Parse_BracketNotationWithDateMath_ParsesCorrectly()
     {
