@@ -231,6 +231,22 @@ public class DateMathTests : TestWithLoggingBase
     }
 
     [Theory]
+    [InlineData("now/M-1d", 2023, 5, 31, 0, 0, 0)]
+    [InlineData("now/M-1M", 2023, 5, 1, 0, 0, 0)]
+    [InlineData("2014-11-18||+1M/M+1h", 2014, 12, 1, 1, 0, 0)]
+    public void Parse_ArithmeticAfterRounding_ReturnsCorrectResult(string expression, int year, int month, int day, int hour, int minute, int second)
+    {
+        _logger.LogDebug("Testing Parse with arithmetic after rounding expression: '{Expression}', BaseTime: {BaseTime}",
+            expression, _baseTime);
+
+        var result = DateMath.Parse(expression, _baseTime, false);
+
+        _logger.LogDebug("Parse result: {Result}", result);
+
+        Assert.Equal(new DateTimeOffset(year, month, day, hour, minute, second, _baseTime.Offset), result);
+    }
+
+    [Theory]
     [InlineData("2023-06-15||")]
     [InlineData("2023-06-15T10:30:00||")]
     [InlineData("2023-06-15T10:30:00.123||")]
@@ -313,9 +329,7 @@ public class DateMathTests : TestWithLoggingBase
     [InlineData("2023-13-01||")] // Invalid month
     [InlineData("2023-01-32||")] // Invalid day
     [InlineData("2001.02.01||")] // Dotted format no longer supported
-    [InlineData("now/d+1h")] // Rounding must be final operation
     [InlineData("now/d/d")] // Multiple rounding operations
-    [InlineData("now+1h/d+2m")] // Rounding in middle of operations
     [InlineData("Now")] // 'now' must be lowercase per Elastic spec
     [InlineData("NOW")]
     [InlineData("NOW+1h")]
@@ -377,7 +391,6 @@ public class DateMathTests : TestWithLoggingBase
     [InlineData("now+")]
     [InlineData("||+1d")] // Missing anchor
     [InlineData("2001.02.01||")] // Dotted format no longer supported
-    [InlineData("now/d+1h")] // Rounding must be final operation
     [InlineData("now/d/d")] // Multiple rounding operations
     [InlineData("Now+1h")] // 'now' must be lowercase
     [InlineData("NOW-1d")]

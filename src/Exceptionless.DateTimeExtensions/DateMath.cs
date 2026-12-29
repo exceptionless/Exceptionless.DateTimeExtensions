@@ -477,8 +477,8 @@ public static partial class DateMath
             throw new ArgumentException("Invalid operations");
         }
 
-        // Validate that rounding operations (/ or \/) are only at the end
-        // According to Elasticsearch spec, rounding must be the final operation
+        // Validate that only one rounding operation (/ or \/) is present
+        // Elasticsearch allows arithmetic operations after rounding (e.g., now/M-1d).
         bool foundRounding = false;
         for (int i = 0; i < matches.Count; i++)
         {
@@ -489,11 +489,6 @@ public static partial class DateMath
                 {
                     // Multiple rounding operations are not allowed
                     throw new ArgumentException("Multiple rounding operations are not allowed");
-                }
-                if (i != matches.Count - 1)
-                {
-                    // Rounding operation must be the last operation
-                    throw new ArgumentException("Rounding operation must be the final operation");
                 }
                 foundRounding = true;
             }
