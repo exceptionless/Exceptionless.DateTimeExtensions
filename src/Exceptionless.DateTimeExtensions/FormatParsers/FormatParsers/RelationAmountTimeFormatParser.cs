@@ -31,7 +31,7 @@ public partial class RelationAmountTimeFormatParser : IFormatParser
             return relation switch
             {
                 "last" or "past" or "previous" => new DateTimeRange(relativeBaseTime.Floor(intervalSpan).SafeSubtract(totalSpan), relativeBaseTime),
-                "this" or "next" => new DateTimeRange(relativeBaseTime, relativeBaseTime.SafeAdd(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1)),
+                "this" or "next" => new DateTimeRange(relativeBaseTime, relativeBaseTime.SafeAdd(totalSpan).EndOfInterval(intervalSpan)),
                 _ => null
             };
         }

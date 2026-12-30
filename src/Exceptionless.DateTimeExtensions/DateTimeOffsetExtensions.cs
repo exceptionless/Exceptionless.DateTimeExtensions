@@ -312,7 +312,14 @@ public static class DateTimeOffsetExtensions
 
     public static DateTimeOffset Ceiling(this DateTimeOffset date, TimeSpan interval)
     {
-        return date.AddTicks(interval.Ticks - (date.Ticks % interval.Ticks));
+        long remainder = date.Ticks % interval.Ticks;
+        return remainder == 0 ? date : date.AddTicks(interval.Ticks - remainder);
+    }
+
+    internal static DateTimeOffset EndOfInterval(this DateTimeOffset date, TimeSpan interval)
+    {
+        long ticksToNextInterval = interval.Ticks - (date.Ticks % interval.Ticks);
+        return date.AddTicks(ticksToNextInterval).SubtractMilliseconds(1);
     }
 
     public static DateTimeOffset Round(this DateTimeOffset date, TimeSpan roundingInterval)
