@@ -357,6 +357,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-dd", offset, false, out result);
                 }
+
                 break;
 
             case 13: // Built-in: date_hour (yyyy-MM-ddTHH)
@@ -364,6 +365,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-ddTHH", offset, false, out result);
                 }
+
                 break;
 
             case 16: // Built-in: date_hour_minute (yyyy-MM-ddTHH:mm)
@@ -371,6 +373,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-ddTHH:mm", offset, false, out result);
                 }
+
                 break;
 
             case 19: // Built-in: date_hour_minute_second (yyyy-MM-ddTHH:mm:ss)
@@ -378,6 +381,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-ddTHH:mm:ss", offset, false, out result);
                 }
+
                 break;
 
             case 20: // Built-in: date_time_no_millis (yyyy-MM-ddTHH:mm:ssZ)
@@ -385,6 +389,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-ddTHH:mm:ssZ", offset, true, out result);
                 }
+
                 break;
 
             case 23: // Built-in: date_hour_minute_second_millis (yyyy-MM-ddTHH:mm:ss.fff)
@@ -392,6 +397,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-ddTHH:mm:ss.fff", offset, false, out result);
                 }
+
                 break;
 
             case 24: // Built-in: date_time (yyyy-MM-ddTHH:mm:ss.fffZ)
@@ -399,6 +405,7 @@ public static partial class DateMath
                 {
                     return TryParseWithFormat(dateStr, "yyyy-MM-ddTHH:mm:ss.fffZ", offset, true, out result);
                 }
+
                 break;
         }
 
@@ -490,11 +497,13 @@ public static partial class DateMath
                     // Multiple rounding operations are not allowed
                     throw new ArgumentException("Multiple rounding operations are not allowed");
                 }
+
                 if (i != matches.Count - 1)
                 {
                     // Rounding operation must be the last operation
                     throw new ArgumentException("Rounding operation must be the final operation");
                 }
+
                 foundRounding = true;
             }
         }
